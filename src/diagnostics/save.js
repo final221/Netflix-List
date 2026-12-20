@@ -1,5 +1,5 @@
 // One explicit local-file Save As download; Firefox owns the destination folder.
-export function createLogSaver({ download, readMode = () => undefined, version, Blob, URL }) {
+export function createLogSaver({ download, readMode = () => undefined, version, Blob, URL, prefix = version, extension = 'txt', mime = 'text/plain;charset=utf-8', label = 'Log' }) {
     const pending = new Set(); let active = false;
     function save(text) {
         return new Promise((resolve, reject) => {
@@ -8,24 +8,24 @@ export function createLogSaver({ download, readMode = () => undefined, version, 
             }
             const mode = readMode();
             if (mode && mode !== 'browser') {
-                reject(new Error('Set Tampermonkey Download Mode to Browser API so CopyLogs can show Save As.')); return;
+                reject(new Error('Set Tampermonkey Download Mode to Browser API so ' + (extension === 'txt' ? 'CopyLogs' : label) + ' can show Save As.')); return;
             }
             for (const job of [...pending]) job.cancel();
-            const file = version + '-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(16).slice(2, 10) + '.txt';
+            const file = prefix + '-' + new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(16).slice(2, 10) + '.' + extension;
             const job = { url: null, handle: null, cancel: null }; pending.add(job);
             function finish(error) {
                 if (!pending.delete(job)) return;
                 if (job.url) URL.revokeObjectURL(job.url);
                 error ? reject(error) : resolve(file);
             }
-            job.cancel = () => { finish(new Error('Log save cancelled.')); try { job.handle?.abort?.(); } catch (_) {} };
+            job.cancel = () => { finish(new Error(label + ' save cancelled.')); try { job.handle?.abort?.(); } catch (_) {} };
             try {
-                job.url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+                job.url = URL.createObjectURL(new Blob([text], { type: mime }));
                 job.handle = download({ url: job.url, name: file, saveAs: true, conflictAction: 'uniquify',
                     onload: () => finish(),
-                    onerror: error => finish(new Error('Log download failed or was cancelled (' + (error?.error || 'unknown') + '). Check Tampermonkey Browser API download mode and .txt permission.')),
-                    ontimeout: () => finish(new Error('Log download timed out.')) });
-            } catch (error) { finish(new Error('Cannot start log download: ' + (error?.message || String(error)))); }
+                    onerror: error => finish(new Error(label + ' download failed or was cancelled (' + (error?.error || 'unknown') + '). Check Tampermonkey Browser API download mode and .' + extension + ' permission.')),
+                    ontimeout: () => finish(new Error(label + ' download timed out.')) });
+            } catch (error) { finish(new Error('Cannot start ' + label.toLowerCase() + ' download: ' + (error?.message || String(error)))); }
         });
     }
     return Object.freeze({ start() { active = true; }, save, diagnostics: () => ({ pending: pending.size }),

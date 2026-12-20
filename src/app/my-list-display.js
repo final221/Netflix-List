@@ -535,7 +535,19 @@ export function createMyListDisplay(dependencies) {
         acceptedParentGuard(parent)(); source.acceptViewportSignature(parent, signature);
     }
 
-    return Object.freeze({ captureSource, createMutations, itemSummary, layoutSummary,
+    function readWatchlist() {
+        const parent = source.current;
+        if (!source.completed?.isConnected || !parent?.grid?.isConnected || !Array.isArray(parent.items) ||
+            parent.items.length !== parent.totalCount) return null;
+        const watch = parent.watchStatus;
+        return parent.items.map(item => ({
+            id: String(item.videoId),
+            title: item.ariaLabel,
+            ...(watch ? dependencies.viewing.placement(watch, String(item.videoId)) : {})
+        }));
+    }
+
+    return Object.freeze({ captureSource, createMutations, itemSummary, layoutSummary, readWatchlist,
         get completed() { return source.completed; }, get waitingForEmpty() { return source.waitingForEmpty; },
         showProvisional, publishCollection, publishEmpty: finalizeEmptyLegacyList, showInitializationFailure,
         showCollectionProgress: admitted(showCollectionProgress), showCollectionFrame,

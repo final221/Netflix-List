@@ -24,7 +24,7 @@ export function createMyListSession({ environment = globalThis, version, context
         setTimeout, clearTimeout, requestAnimationFrame, cancelAnimationFrame, MutationObserver, fetch,
         AbortController, queueMicrotask } = environment;
     const { getValue: GM_getValue, setValue: GM_setValue } = userscript;
-    let started = false, disposed = false, sessionCleanupFailures = 0;
+    let started = false, disposed = false, sessionCleanupFailures = 0, routeProfile = null;
     const sessionPauses = new Map();
 
     const session = Object.freeze({ version, get scope() { return sessionScope; },
@@ -332,6 +332,7 @@ export function createMyListSession({ environment = globalThis, version, context
 
     function startTargetSession(reason = 'route-enter') {
         sessionScope.begin();
+        routeProfile = netflixContext.activeProfile();
         targetSessionActive = true;
         initialization.begin(); hover.resetDiagnostics();
         listView.resetDiagnostics();
@@ -442,6 +443,10 @@ export function createMyListSession({ environment = globalThis, version, context
         disposed = true; suspendTargetSession(reason);
     }
     return Object.freeze({ start, dispose, copyLogs: diagnostics.copyDiagnosticLogs, diagnosticSnapshot: diagnostics.snapshot,
+        readWatchlist() {
+            if (!isRouteSessionActive(sessionScope.token) || !routeProfile || routeProfile !== netflixContext.activeProfile()) return null;
+            return display.readWatchlist();
+        },
         check() { if (!started || disposed) return; resetDetachedTargetState(); scheduleRun(0, sessionScope.token); },
         preferencesChanged() {
             if (!started || disposed) return;

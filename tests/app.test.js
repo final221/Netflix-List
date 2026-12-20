@@ -9,6 +9,8 @@ import { createScheduler } from './helpers/scheduler.js';
 import { createBrowser } from './helpers/browser.js';
 import { mountPopulatedMyList } from './helpers/populated-browser.js';
 import { resolveObjectURL } from 'node:buffer';
+import { createKnowledge } from '../src/viewing/knowledge.js';
+import { storageClient } from './helpers/knowledge.js';
 
 test('large browsing navigation retains useful page facts after route retirement', async t => {
     const b = createBrowser(), saved = [];
@@ -351,4 +353,58 @@ test('a queued callback from a replaced deadline cannot abort the current deadli
     assert.equal(request.controller.signal.aborted, true);
     scope.finishRequest(request);
     assert.equal(scope.requestCount(), 0);
+});
+
+test('My List CSV exports unfiltered members locally and refuses a stale profile', async () => {
+    const saved = [];
+    const e = await populatedApplication({ count: 15, nativeAll: true, beforeStart(b) {
+        b.window.netflix.reactContext.models.userInfo = { data: { userGuid: 'A' } };
+        const client = storageClient(new Map());
+        Object.assign(b.context, { GM_getValue: client.getValue, GM_setValue: client.setValue, GM_listValues: client.listValues });
+        const knowledge = createKnowledge({ ...client, activeProfile: () => 'A' });
+        const view = knowledge.view();
+        view.sync();
+        assert.ok(view.choose('1', { status: 'complete', type: 'movie', coverage: null, name: 'Title 1' }).saved);
+        assert.ok(view.choose('2', { status: 'complete', type: 'series', name: 'Title 2', coverage: [[1, 5]] }).saved);
+        knowledge.dispose();
+        const fetch = b.context.fetch;
+        b.context.fetch = (...args) => { b.requests.push(args[0]); return fetch(...args); };
+        b.context.GM_download = options => {
+            const blob = resolveObjectURL(options.url);
+            saved.push({ blob, file: options.name, saveAs: options.saveAs });
+            options.onload();
+        };
+    } });
+    assert.equal(e.app.diagnostics().currentSession.completed, true);
+    const button = e.document.getElementById('tm-netflix-export-my-list');
+    const copy = e.document.getElementById('tm-netflix-copylogs');
+    assert.equal(button.nextElementSibling, copy);
+    assert.equal(button.hidden, false);
+    const click = target => target.dispatchEvent({ type: 'click', preventDefault() {} });
+    const requests = e.requests.length;
+    click(button); await e.scheduler.flush();
+    assert.equal(saved.length, 1);
+    assert.match(saved[0].file, /^Netflix-My-List-.*\.csv$/);
+    assert.equal(saved[0].saveAs, true);
+    assert.match(saved[0].blob.type, /^text\/csv/);
+    const lines = (await saved[0].blob.text()).trimEnd().split('\r\n');
+    assert.equal(lines.length, 16);
+    assert.match(lines[1], /^"Title 1","Film","Watched","1"/);
+    assert.match(lines[2], /^"Title 2","Series","Caught up","2"/);
+    for (let id = 1; id <= 15; id++) assert.ok(lines.some(line => line.endsWith('/title/' + id + '"')), String(id));
+    assert.equal(e.requests.length, requests);
+    click(copy); await e.scheduler.flush();
+    assert.equal(saved.length, 2);
+    assert.match(saved[1].file, /\.txt$/);
+    assert.match(await saved[1].blob.text(), /^My List for Netflix Diagnostic Log/);
+    e.window.netflix.reactContext.models.userInfo.data.userGuid = 'B';
+    click(button); await e.scheduler.flush();
+    assert.equal(saved.length, 2);
+    await e.navigate('/browse');
+    assert.equal(button.hidden, true);
+    assert.equal(copy.parentElement.hidden, false);
+    await e.navigate('/watch/123');
+    assert.equal(copy.parentElement.hidden, true);
+    e.app.dispose();
+    assert.equal(button.listenerCount('click'), 0);
 });

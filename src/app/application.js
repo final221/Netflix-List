@@ -1,3 +1,4 @@
+import { watchlistCsv } from './watchlist-export.js';
 import { createMyListSession } from './my-list-session.js';
 import { createSettings } from './settings.js';
 import { createNetflixContext } from '../netflix/context.js';
@@ -20,7 +21,9 @@ export function createApplication({ environment = globalThis, version = '', crea
         isTraceEnabled: () => false });
     let active = false, session = null, settings = null, lastObservedUrl = '', routeChangeSequence = 0, revision = 0, sessionEpoch = 0;
     const hooks = [], logHistory = [];
-    const saver = createLogSaver({ download: userscript.download, readMode: userscript.downloadMode, version, Blob: environment.Blob, URL: environment.URL });
+    const downloadOptions = { download: userscript.download, readMode: userscript.downloadMode, version, Blob: environment.Blob, URL: environment.URL };
+    const saver = createLogSaver(downloadOptions);
+    const watchlistSaver = createLogSaver({ ...downloadOptions, prefix: 'Netflix-My-List', extension: 'csv', mime: 'text/csv;charset=utf-8', label: 'My List export' });
     const browsingReport = createReport({ logger, version, writeText: saver.save,
         readEnvironment: () => ({ url: location.href, userAgent: navigator.userAgent, browserLanguage: navigator.language,
             htmlLanguage: context.getHtmlLanguage(), netflixLanguage: context.getNetflixLanguage(), displayLanguage: i18n.getUiLocale(),
@@ -35,7 +38,9 @@ export function createApplication({ environment = globalThis, version = '', crea
     const focus = () => knowledge.resync();
     const recommendations = createRecommendations({ environment, context, userscript, knowledge, tUi: i18n.tUi, log: logger.log, warn: logger.warn });
     const logControl = createLogControl({ document, tLog: i18n.tLog, setTimeout: environment.setTimeout, clearTimeout: environment.clearTimeout, queueMicrotask,
-        copyLogs: () => session ? session.copyLogs() : copyBrowsingLogs() });
+        copyLogs: () => session ? session.copyLogs() : copyBrowsingLogs(),
+        watchlistLabel: () => i18n.tUi('exportMyList'),
+        exportWatchlist: () => watchlistSaver.save(watchlistCsv(session?.readWatchlist())) });
     function isTargetPage() { return location.origin === 'https://www.netflix.com' && location.pathname === '/browse/my-list'; }
     function rememberPage(feature, read, url) {
         try {
@@ -56,6 +61,7 @@ export function createApplication({ environment = globalThis, version = '', crea
         const previousUrl = lastObservedUrl; lastObservedUrl = currentUrl;
         logControl.setVisible(!/^\/watch(?:\/|$)/.test(location.pathname));
         const target = isTargetPage();
+        logControl.setWatchlistVisible(target);
         logger.log(i18n.tLog('routeChangeDetected'), { seq: ++routeChangeSequence, source, previousUrl, currentUrl, target });
         if (!target) {
             retireSession(`route:${source}`, previousUrl);
@@ -95,7 +101,7 @@ export function createApplication({ environment = globalThis, version = '', crea
     }
     function start() {
         if (active) return;
-        active = true; ++revision; lastObservedUrl = location.href; saver.start(); logControl.start();
+        active = true; ++revision; lastObservedUrl = location.href; saver.start(); watchlistSaver.start(); logControl.start();
         let storage; try { storage = environment.localStorage; } catch (_) {}
         settings = createSettings({ storage, registerMenu: userscript.registerMenu,
             unregisterMenu: userscript.unregisterMenu, tUi: i18n.tUi, warn: logger.warn,
@@ -117,7 +123,7 @@ export function createApplication({ environment = globalThis, version = '', crea
         finally {
             try { settings?.dispose(); } finally {
                 try { logControl.dispose(); } finally {
-                    knowledge.dispose(); window.removeEventListener('focus', focus); saver.dispose(); for (const release of hooks.splice(0).reverse()) release();
+                    knowledge.dispose(); window.removeEventListener('focus', focus); saver.dispose(); watchlistSaver.dispose(); for (const release of hooks.splice(0).reverse()) release();
                 }
             }
         }

@@ -1,5 +1,6 @@
 export const UI_MESSAGES = {
     'da': {
+        exportMyList: "Eksport\u00e9r Min liste",
         legacyMyList: 'Klassisk Min liste',
         itemCount: { one: '{count} element', other: '{count} elementer' },
         initializing: 'Initialiserer...',
@@ -17,6 +18,7 @@ export const UI_MESSAGES = {
         errorCount: 'Fejl-{count}',
     },
     'de': {
+        exportMyList: "Meine Liste exportieren",
         legacyMyList: 'Klassische Meine Liste',
         itemCount: { one: '{count} Eintrag', other: '{count} Eintr\u00e4ge' },
         initializing: 'Wird initialisiert...',
@@ -34,6 +36,7 @@ export const UI_MESSAGES = {
         errorCount: 'Fehler-{count}',
     },
     'en': {
+        exportMyList: "Export My List",
         legacyMyList: 'Legacy My List',
         itemCount: { one: '{count} item', other: '{count} items' },
         initializing: 'Initializing...',
@@ -51,6 +54,7 @@ export const UI_MESSAGES = {
         errorCount: 'Error-{count}',
     },
     'es': {
+        exportMyList: "Exportar Mi lista",
         legacyMyList: 'Mi lista cl\u00e1sica',
         itemCount: { one: '{count} elemento', other: '{count} elementos' },
         initializing: 'Inicializando...',
@@ -68,6 +72,7 @@ export const UI_MESSAGES = {
         errorCount: 'Error-{count}',
     },
     'fil': {
+        exportMyList: "I-export ang Aking Listahan",
         legacyMyList: 'Lumang Aking Listahan',
         itemCount: { one: '{count} item', other: '{count} mga item' },
         initializing: 'Nagsisimula...',
@@ -85,6 +90,7 @@ export const UI_MESSAGES = {
         errorCount: 'Error-{count}',
     },
     'fr': {
+        exportMyList: "Exporter Ma liste",
         legacyMyList: 'Ma liste classique',
         itemCount: { one: '{count} \u00e9l\u00e9ment', other: '{count} \u00e9l\u00e9ments' },
         initializing: 'Initialisation...',
@@ -102,6 +108,7 @@ export const UI_MESSAGES = {
         errorCount: 'Erreur-{count}',
     },
     'hr': {
+        exportMyList: "Izvezi Moj popis",
         legacyMyList: 'Klasi\u010dni Moj popis',
         itemCount: { one: '{count} stavka', few: '{count} stavke', other: '{count} stavki' },
         initializing: 'Pokretanje...',
@@ -119,6 +126,7 @@ export const UI_MESSAGES = {
         errorCount: 'Pogre\u0161ka-{count}',
     },
     'id': {
+        exportMyList: "Ekspor Daftar Saya",
         legacyMyList: 'Daftar Saya Klasik',
         itemCount: { other: '{count} item' },
         initializing: 'Menginisialisasi...',
@@ -136,6 +144,7 @@ export const UI_MESSAGES = {
         errorCount: 'Galat-{count}',
     },
     'it': {
+        exportMyList: "Esporta La mia lista",
         legacyMyList: 'La mia lista classica',
         itemCount: { one: '{count} elemento', other: '{count} elementi' },
         initializing: 'Inizializzazione...',
@@ -153,6 +162,7 @@ export const UI_MESSAGES = {
         errorCount: 'Errore-{count}',
     },
     'hu': {
+        exportMyList: "Saj\u00e1t lista export\u00e1l\u00e1sa",
         legacyMyList: 'Klasszikus Saj\u00e1t list\u00e1m',
         itemCount: { other: '{count} elem' },
         initializing: 'Inicializ\u00e1l\u00e1s...',
@@ -170,6 +180,7 @@ export const UI_MESSAGES = {
         errorCount: 'Hiba-{count}',
     },
     'ms': {
+        exportMyList: "Eksport Senarai Saya",
         legacyMyList: 'Senarai Saya Klasik',
         itemCount: { other: '{count} item' },
         initializing: 'Memulakan...',
@@ -187,6 +198,7 @@ export const UI_MESSAGES = {
         errorCount: 'Ralat-{count}',
     },
     'nl': {
+        exportMyList: "Mijn lijst exporteren",
         legacyMyList: 'Klassieke Mijn lijst',
         itemCount: { one: '{count} item', other: '{count} items' },
         initializing: 'Initialiseren...',
@@ -204,6 +216,7 @@ export const UI_MESSAGES = {
         errorCount: 'Fout-{count}',
     },
     'nb': {
+        exportMyList: "Eksporter Min liste",
         legacyMyList: 'Klassisk Min liste',
         itemCount: { one: '{count} element', other: '{count} elementer' },
         initializing: 'Initialiserer...',
@@ -221,6 +234,7 @@ export const UI_MESSAGES = {
         errorCount: 'Feil-{count}',
     },
     'pl': {
+        exportMyList: "Eksportuj Moj\u0105 list\u0119",
         legacyMyList: 'Klasyczna Moja lista',
         itemCount: { one: '{count} element', few: '{count} elementy', many: '{count} element\u00f3w', other: '{count} elementu' },
         initializing: 'Inicjowanie...',
@@ -238,6 +252,7 @@ export const UI_MESSAGES = {
         errorCount: 'B\u0142\u0105d-{count}',
     },
     'pt': {
+        exportMyList: "Exportar A minha lista",
         legacyMyList: 'A minha lista cl\u00e1ssica',
         itemCount: { one: '{count} item', other: '{count} itens' },
         initializing: 'A inicializar...',
@@ -255,6 +270,7 @@ export const UI_MESSAGES = {
         errorCount: 'Erro-{count}',
     },
     'ro': {
+        exportMyList: "Export\u0103 Lista mea",
         legacyMyList: 'Lista mea clasic\u0103',
         itemCount: { one: '{count} element', few: '{count} elemente', other: '{count} elemente' },
         initializing: 'Se ini\u021bializeaz\u0103...',
@@ -272,6 +288,7 @@ export const UI_MESSAGES = {
         errorCount: 'Eroare-{count}',
     },
     'fi': {
+        exportMyList: "Vie Oma lista",
         legacyMyList: 'Klassinen Oma lista',
         itemCount: { one: '{count} kohde', other: '{count} kohdetta' },
         initializing: 'Alustetaan...',
@@ -289,6 +306,7 @@ export const UI_MESSAGES = {
         errorCount: 'Virhe-{count}',
     },
     'sv': {
+        exportMyList: "Exportera Min lista",
         legacyMyList: 'Klassiska Min lista',
         itemCount: { other: '{count} objekt' },
         initializing: 'Initierar...',
@@ -306,6 +324,7 @@ export const UI_MESSAGES = {
         errorCount: 'Fel-{count}',
     },
     'vi': {
+        exportMyList: "Xu\u1ea5t Danh s\u00e1ch c\u1ee7a t\u00f4i",
         legacyMyList: 'Danh s\u00e1ch c\u1ee7a t\u00f4i c\u1ed5 \u0111i\u1ec3n',
         itemCount: { other: '{count} m\u1ee5c' },
         initializing: '\u0110ang kh\u1edfi t\u1ea1o...',
@@ -323,6 +342,7 @@ export const UI_MESSAGES = {
         errorCount: 'L\u1ed7i-{count}',
     },
     'tr': {
+        exportMyList: "Listemi d\u0131\u015fa aktar",
         legacyMyList: 'Klasik Listem',
         itemCount: { other: '{count} \u00f6\u011fe' },
         initializing: 'Ba\u015flat\u0131l\u0131yor...',
@@ -340,6 +360,7 @@ export const UI_MESSAGES = {
         errorCount: 'Hata-{count}',
     },
     'cs': {
+        exportMyList: "Exportovat M\u016fj seznam",
         legacyMyList: 'Klasick\u00fd M\u016fj seznam',
         itemCount: { one: '{count} polo\u017eka', few: '{count} polo\u017eky', other: '{count} polo\u017eek' },
         initializing: 'Inicializace...',
@@ -357,6 +378,7 @@ export const UI_MESSAGES = {
         errorCount: 'Chyba-{count}',
     },
     'el': {
+        exportMyList: "\u0395\u03be\u03b1\u03b3\u03c9\u03b3\u03ae \u03c4\u03b7\u03c2 \u03bb\u03af\u03c3\u03c4\u03b1\u03c2 \u03bc\u03bf\u03c5",
         legacyMyList: '\u039a\u03bb\u03b1\u03c3\u03b9\u03ba\u03ae \u03bb\u03af\u03c3\u03c4\u03b1 \u03bc\u03bf\u03c5',
         itemCount: { one: '{count} \u03c3\u03c4\u03bf\u03b9\u03c7\u03b5\u03af\u03bf', other: '{count} \u03c3\u03c4\u03bf\u03b9\u03c7\u03b5\u03af\u03b1' },
         initializing: '\u0391\u03c1\u03c7\u03b9\u03ba\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7...',
@@ -374,6 +396,7 @@ export const UI_MESSAGES = {
         errorCount: '\u03a3\u03c6\u03ac\u03bb\u03bc\u03b1-{count}',
     },
     'ru': {
+        exportMyList: "\u042d\u043a\u0441\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u041c\u043e\u0439 \u0441\u043f\u0438\u0441\u043e\u043a",
         legacyMyList: '\u041a\u043b\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u00ab\u041c\u043e\u0439 \u0441\u043f\u0438\u0441\u043e\u043a\u00bb',
         itemCount: { one: '{count} \u044d\u043b\u0435\u043c\u0435\u043d\u0442', few: '{count} \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430', many: '{count} \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432', other: '{count} \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430' },
         initializing: '\u0418\u043d\u0438\u0446\u0438\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f...',
@@ -391,6 +414,7 @@ export const UI_MESSAGES = {
         errorCount: '\u041e\u0448\u0438\u0431\u043a\u0430-{count}',
     },
     'uk': {
+        exportMyList: "\u0415\u043a\u0441\u043f\u043e\u0440\u0442\u0443\u0432\u0430\u0442\u0438 \u041c\u0456\u0439 \u0441\u043f\u0438\u0441\u043e\u043a",
         legacyMyList: '\u041a\u043b\u0430\u0441\u0438\u0447\u043d\u0438\u0439 \u00ab\u041c\u0456\u0439 \u0441\u043f\u0438\u0441\u043e\u043a\u00bb',
         itemCount: { one: '{count} \u0435\u043b\u0435\u043c\u0435\u043d\u0442', few: '{count} \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0438', many: '{count} \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0456\u0432', other: '{count} \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0430' },
         initializing: '\u0406\u043d\u0456\u0446\u0456\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u044f...',
@@ -408,6 +432,7 @@ export const UI_MESSAGES = {
         errorCount: '\u041f\u043e\u043c\u0438\u043b\u043a\u0430-{count}',
     },
     'he': {
+        exportMyList: "\u05d9\u05d9\u05e6\u05d5\u05d0 \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05dc\u05d9",
         legacyMyList: '\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05dc\u05d9 \u05d4\u05e7\u05dc\u05d0\u05e1\u05d9\u05ea',
         itemCount: { one: '{count} \u05e4\u05e8\u05d9\u05d8', two: '{count} \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd', other: '{count} \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd' },
         initializing: '\u05de\u05d0\u05ea\u05d7\u05dc...',
@@ -425,6 +450,7 @@ export const UI_MESSAGES = {
         errorCount: '\u05e9\u05d2\u05d9\u05d0\u05d4-{count}',
     },
     'ar': {
+        exportMyList: "\u062a\u0635\u062f\u064a\u0631 \u0642\u0627\u0626\u0645\u062a\u064a",
         legacyMyList: '\u0642\u0627\u0626\u0645\u062a\u064a \u0627\u0644\u0643\u0644\u0627\u0633\u064a\u0643\u064a\u0629',
         itemCount: { zero: '{count} \u0639\u0646\u0635\u0631', one: '{count} \u0639\u0646\u0635\u0631', two: '{count} \u0639\u0646\u0635\u0631\u0627\u0646', few: '{count} \u0639\u0646\u0627\u0635\u0631', many: '{count} \u0639\u0646\u0635\u0631\u064b\u0627', other: '{count} \u0639\u0646\u0635\u0631' },
         initializing: '\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u0647\u064a\u0626\u0629...',
@@ -442,6 +468,7 @@ export const UI_MESSAGES = {
         errorCount: '\u062e\u0637\u0623-{count}',
     },
     'hi': {
+        exportMyList: "\u092e\u0947\u0930\u0940 \u0938\u0942\u091a\u0940 \u0928\u093f\u0930\u094d\u092f\u093e\u0924 \u0915\u0930\u0947\u0902",
         legacyMyList: '\u0915\u094d\u0932\u093e\u0938\u093f\u0915 \u092e\u0947\u0930\u0940 \u0938\u0942\u091a\u0940',
         itemCount: { other: '{count} \u0906\u0907\u091f\u092e' },
         initializing: '\u0906\u0930\u0902\u092d \u0915\u093f\u092f\u093e \u091c\u093e \u0930\u0939\u093e \u0939\u0948...',
@@ -459,6 +486,7 @@ export const UI_MESSAGES = {
         errorCount: '\u0924\u094d\u0930\u0941\u091f\u093f-{count}',
     },
     'th': {
+        exportMyList: "\u0e2a\u0e48\u0e07\u0e2d\u0e2d\u0e01\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19",
         legacyMyList: '\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e02\u0e2d\u0e07\u0e09\u0e31\u0e19\u0e41\u0e1a\u0e1a\u0e04\u0e25\u0e32\u0e2a\u0e2a\u0e34\u0e01',
         itemCount: { other: '{count} \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23' },
         initializing: '\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19...',
@@ -476,6 +504,7 @@ export const UI_MESSAGES = {
         errorCount: '\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14-{count}',
     },
     'zh': {
+        exportMyList: "\u5bfc\u51fa\u6211\u7684\u7247\u5355",
         legacyMyList: '\u65e7\u7248\u201c\u6211\u7684\u7247\u5355\u201d',
         itemCount: { other: '{count}\u9879' },
         initializing: '\u6b63\u5728\u521d\u59cb\u5316...',
@@ -493,6 +522,7 @@ export const UI_MESSAGES = {
         errorCount: '\u9519\u8bef-{count}',
     },
     'ja': {
+        exportMyList: "\u30de\u30a4\u30ea\u30b9\u30c8\u3092\u30a8\u30af\u30b9\u30dd\u30fc\u30c8",
         legacyMyList: '\u65e7\u30de\u30a4\u30ea\u30b9\u30c8',
         itemCount: { other: '{count}\u4ef6' },
         initializing: '\u521d\u671f\u5316\u4e2d...',
@@ -510,6 +540,7 @@ export const UI_MESSAGES = {
         errorCount: 'Error-{count}',
     },
     'ko': {
+        exportMyList: "\ub0b4\uac00 \ucc1c\ud55c \ub9ac\uc2a4\ud2b8 \ub0b4\ubcf4\ub0b4\uae30",
         legacyMyList: '\uc774\uc804 \ubc84\uc804 \ub098\uc758 \ubaa9\ub85d',
         itemCount: { other: '{count}\uac1c' },
         initializing: '\ucd08\uae30\ud654 \uc911...',
